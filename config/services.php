@@ -49,6 +49,12 @@ return [
         'redirect' => env('LINKEDIN_CLIENT_REDIRECT'),
     ],
 
+    'linkedin-page-openid' => [
+        'client_id' => env('LINKEDIN_PAGE_CLIENT_ID') ?: env('LINKEDIN_CLIENT_ID'),
+        'client_secret' => env('LINKEDIN_PAGE_CLIENT_SECRET') ?: env('LINKEDIN_CLIENT_SECRET'),
+        'redirect' => env('LINKEDIN_PAGE_CLIENT_REDIRECT', env('APP_URL').'/accounts/linkedin-page/callback'),
+    ],
+
     'x' => [
         'client_id' => env('X_CLIENT_ID'),
         'client_secret' => env('X_CLIENT_SECRET'),

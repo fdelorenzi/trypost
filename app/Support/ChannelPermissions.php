@@ -76,23 +76,10 @@ class ChannelPermissions
         return config()->array("trypost.platforms.{$platform->value}.required_scopes", []);
     }
 
-    /**
-     * LinkedIn offers the enabled profile and Page identities in a single consent screen.
-     *
-     * @return list<string>
-     */
+    /** @return list<string> */
     public static function scopesForConsent(Platform $platform): array
     {
-        if ($platform !== Platform::LinkedIn) {
-            return self::requestedScopes($platform);
-        }
-
-        return collect([Platform::LinkedIn, Platform::LinkedInPage])
-            ->filter->isEnabled()
-            ->flatMap(self::requestedScopes(...))
-            ->unique()
-            ->values()
-            ->all();
+        return self::requestedScopes($platform);
     }
 
     /**

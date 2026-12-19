@@ -27,13 +27,11 @@ class LinkedInController extends SocialController
     protected SocialPlatform $platform = SocialPlatform::LinkedIn;
 
     /**
-     * The LinkedIn card stands for both the personal profile and company-page
-     * capabilities, each independently toggleable so self-hosters can run with
-     * just one. The connect flow is available while either is enabled.
+     * Personal profiles and Pages use separate LinkedIn apps and consent flows.
      */
     protected function ensurePlatformEnabled(): void
     {
-        if ($this->enabledPlatforms()->isEmpty()) {
+        if (! $this->platform->isEnabled()) {
             abort(Response::HTTP_FORBIDDEN, 'This platform is currently unavailable.');
         }
     }
@@ -191,14 +189,11 @@ class LinkedInController extends SocialController
      */
     private function enabledPlatforms(?SocialPlatform $reconnectPlatform = null): Collection
     {
-        $platforms = [SocialPlatform::LinkedIn, SocialPlatform::LinkedInPage];
-
-        if ($reconnectPlatform !== null) {
-            $platforms = [$reconnectPlatform];
+        if ($reconnectPlatform !== null && $reconnectPlatform !== $this->platform) {
+            return collect();
         }
 
-        return collect($platforms)
-            ->filter(fn (SocialPlatform $platform): bool => $platform->isEnabled());
+        return $this->platform->isEnabled() ? collect([$this->platform]) : collect();
     }
 
     private function fetchVanityName(string $accessToken): ?string

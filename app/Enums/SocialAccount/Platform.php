@@ -551,18 +551,11 @@ enum Platform: string
         );
     }
 
-    /**
-     * Whether this platform gets its own "Connect" card in the accounts grid.
-     * LinkedIn company pages and Instagram-via-Facebook are reached through the
-     * unified network card (identity picker / method dialog), never a standalone
-     * card. That card stands for the whole network, so it shows whenever any
-     * variant capability is enabled (self-hosters may run with only one).
-     */
+    /** Whether this platform gets its own "Connect" card in the accounts grid. */
     public function isConnectable(): bool
     {
         return match ($this) {
-            self::LinkedInPage, self::InstagramFacebook => false,
-            self::LinkedIn => self::LinkedIn->isEnabled() || self::LinkedInPage->isEnabled(),
+            self::InstagramFacebook => false,
             self::Instagram => self::Instagram->isEnabled() || self::InstagramFacebook->isEnabled(),
             default => $this->isEnabled(),
         };
