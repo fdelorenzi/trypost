@@ -38,7 +38,7 @@ jobs:
           context: .
           file: docker/Dockerfile
           target: production
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
           tags: ghcr.io/${{ github.repository }}:linkedin-dual-oauth-0.1.0
           build-args: |
