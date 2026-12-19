@@ -41,9 +41,8 @@ RUN apk add --no-cache \
         linux-headers \
         $PHPIZE_DEPS \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-avif \
-    && docker-php-ext-install -j"$(nproc)" \
+    && docker-php-ext-install -j2 \
         pdo_pgsql \
-        pgsql \
         pdo_mysql \
         gd \
         zip \
