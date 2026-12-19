@@ -40,7 +40,7 @@ jobs:
           target: production
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository }}:linkedin-dual-oauth-0.1.0
+          tags: ghcr.io/${{ github.repository }}:linkedin-dual-oauth-0.1.1
           build-args: |
             PHP_VERSION=8.4.17
             VITE_REVERB_APP_KEY=trypost-reverb-key
