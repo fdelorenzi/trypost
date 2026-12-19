@@ -47,6 +47,7 @@ return [
 
     'platforms' => [
         'linkedin' => '主页或个人资料',
+        'linkedin-page' => '页面',
         'x' => '个人资料',
         'tiktok' => '企业或个人',
         'youtube' => '频道',

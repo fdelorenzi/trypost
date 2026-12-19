@@ -47,6 +47,7 @@ return [
 
     'platforms' => [
         'linkedin' => 'Sayfa veya profil',
+        'linkedin-page' => 'Sayfa',
         'x' => 'Profil',
         'tiktok' => 'Business veya kişisel',
         'youtube' => 'Kanal',

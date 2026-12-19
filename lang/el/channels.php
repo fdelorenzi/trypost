@@ -47,6 +47,7 @@ return [
 
     'platforms' => [
         'linkedin' => 'Σελίδα ή προφίλ',
+        'linkedin-page' => 'Σελίδα',
         'x' => 'Προφίλ',
         'tiktok' => 'Business ή προσωπικό',
         'youtube' => 'Κανάλι',

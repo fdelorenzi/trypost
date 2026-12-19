@@ -47,6 +47,7 @@ return [
 
     'platforms' => [
         'linkedin' => 'Halaman atau Profil',
+        'linkedin-page' => 'Halaman',
         'x' => 'Profil',
         'tiktok' => 'Bisnis atau Pribadi',
         'youtube' => 'Channel',
